@@ -46,5 +46,5 @@ coverage/
 *.temp
 .cache/
 
-# Kiro local settings (optional - remove if you want to share)
- .kiro/
+# Kiro local settings
+.kiro/

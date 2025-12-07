@@ -1,144 +1,190 @@
-# Web Search MCP Server
+# 🔍 Web Search MCP Server
 
-A Model Context Protocol (MCP) server that provides web search and page scraping capabilities, deployed on Cloudflare Workers.
+<p align="center">
+  <img src="https://img.shields.io/badge/Cloudflare-Workers-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Workers"/>
+  <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/>
+  <img src="https://img.shields.io/badge/MCP-Protocol-blueviolet?style=for-the-badge" alt="MCP"/>
+</p>
 
-## Features
+<p align="center">
+  A powerful <b>Model Context Protocol (MCP)</b> server that brings web search and page scraping capabilities to your AI assistants! 🚀
+</p>
 
-- **Web Search** - Search the web using Serper API (Google Search)
-- **Page Scraping** - Extract content from web pages using ScrapingDog API
-- **Cloudflare Workers** - Serverless deployment with global edge distribution
-- **MCP Compatible** - Works with any MCP-compatible client (Claude, Kiro, etc.)
+---
 
-## Tools
+## ✨ Features
 
-### `web_search`
+| Feature | Description |
+|---------|-------------|
+| 🌐 **Web Search** | Search the web using Google via Serper API |
+| 📄 **Page Scraping** | Extract content from any webpage using ScrapingDog |
+| ⚡ **Edge Deployment** | Runs on Cloudflare Workers for ultra-low latency |
+| 🔌 **MCP Compatible** | Works with Claude, Kiro, and any MCP client |
+| 🔒 **Secure** | API keys stored as encrypted secrets |
+
+---
+
+## 🛠️ Tools
+
+### 🔎 `web_search`
 Search the web using Google via Serper API.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `query` | string | Yes | The search query |
-| `num_results` | number | No | Number of results (1-100, default: 10) |
-| `search_type` | string | No | Type: `search`, `news`, or `images` |
+```json
+{
+  "query": "latest AI news",
+  "num_results": 10,
+  "search_type": "search"
+}
+```
 
-### `scrape_page`
+| Parameter | Type | Required | Description |
+|-----------|------|:--------:|-------------|
+| `query` | string | ✅ | The search query |
+| `num_results` | number | ❌ | Results count (1-100, default: 10) |
+| `search_type` | string | ❌ | `search` \| `news` \| `images` |
+
+---
+
+### 📄 `scrape_page`
 Extract content from a web page.
 
+```json
+{
+  "url": "https://example.com",
+  "render_js": true,
+  "premium": false
+}
+```
+
 | Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `url` | string | Yes | The URL to scrape |
-| `render_js` | boolean | No | Enable JavaScript rendering |
-| `premium` | boolean | No | Use premium proxies for difficult sites |
+|-----------|------|:--------:|-------------|
+| `url` | string | ✅ | The URL to scrape |
+| `render_js` | boolean | ❌ | Enable JavaScript rendering |
+| `premium` | boolean | ❌ | Use premium proxies |
 
-## Project Structure
+---
+
+## 📁 Project Structure
 
 ```
-├── src/
-│   ├── index.ts              # Main entry point & request router
-│   ├── clients/
-│   │   ├── serper.ts         # Serper API client
-│   │   ├── serper.test.ts
-│   │   ├── scrapingdog.ts    # ScrapingDog API client
-│   │   └── scrapingdog.test.ts
-│   ├── handlers/
-│   │   ├── mcp.ts            # MCP JSON-RPC handler
-│   │   ├── mcp.test.ts
-│   │   ├── sse.ts            # SSE session handler
-│   │   └── sse.test.ts
-│   ├── tools/
-│   │   ├── registry.ts       # Tool registry
-│   │   ├── web-search.ts     # Web search tool
-│   │   └── scrape-page.ts    # Scrape page tool
-│   └── validators/
-│       ├── index.ts          # Input validators
-│       └── index.test.ts
-├── wrangler.toml             # Cloudflare Workers config
-├── package.json
-├── tsconfig.json
-└── vitest.config.ts
+📦 Web-search-MCP
+├── 📂 src/
+│   ├── 📄 index.ts              # 🚀 Main entry & router
+│   ├── 📂 clients/
+│   │   ├── 📄 serper.ts         # 🔍 Serper API client
+│   │   └── 📄 scrapingdog.ts    # 🐕 ScrapingDog client
+│   ├── 📂 handlers/
+│   │   ├── 📄 mcp.ts            # 📡 MCP JSON-RPC handler
+│   │   └── 📄 sse.ts            # 📺 SSE session handler
+│   ├── 📂 tools/
+│   │   ├── 📄 registry.ts       # 📋 Tool registry
+│   │   ├── 📄 web-search.ts     # 🔎 Search tool
+│   │   └── 📄 scrape-page.ts    # 📄 Scrape tool
+│   └── 📂 validators/
+│       └── 📄 index.ts          # ✅ Input validators
+├── 📄 wrangler.toml             # ⚙️ Cloudflare config
+├── 📄 package.json
+├── 📄 tsconfig.json
+└── 📄 vitest.config.ts
 ```
 
-## Prerequisites
+---
 
-- Node.js 18+
-- [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/)
-- [Serper API Key](https://serper.dev/) - For web search
-- [ScrapingDog API Key](https://www.scrapingdog.com/) - For page scraping
-- Cloudflare account
+## 📋 Prerequisites
 
-## Installation
+Before you begin, ensure you have:
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/pritthwishGC/Web-search-MCP.git
-   cd Web-search-MCP
-   ```
+- ✅ **Node.js 18+** installed
+- ✅ **Cloudflare account** ([Sign up free](https://dash.cloudflare.com/sign-up))
+- ✅ **Serper API Key** ([Get one here](https://serper.dev/))
+- ✅ **ScrapingDog API Key** ([Get one here](https://www.scrapingdog.com/))
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+---
 
-3. **Set up local environment variables**
-   
-   Create a `.dev.vars` file in the root directory:
-   ```
-   SERPER_API_KEY=your_serper_api_key_here
-   SCRAPINGDOG_API_KEY=your_scrapingdog_api_key_here
-   ```
+## 🚀 Quick Start
 
-4. **Run locally**
-   ```bash
-   npm run dev
-   ```
+### 1️⃣ Clone & Install
 
-## Deployment
-
-1. **Login to Cloudflare**
-   ```bash
-   npx wrangler login
-   ```
-
-2. **Set API secrets**
-   ```bash
-   npx wrangler secret put SERPER_API_KEY
-   # Enter your Serper API key when prompted
-
-   npx wrangler secret put SCRAPINGDOG_API_KEY
-   # Enter your ScrapingDog API key when prompted
-   ```
-
-3. **Deploy**
-   ```bash
-   npm run deploy
-   ```
-
-   Your MCP server will be available at:
-   ```
-   https://web-search-mcp-server.<your-subdomain>.workers.dev
-   ```
-
-## Updating API Keys
-
-### Via CLI (Recommended)
 ```bash
-# Update Serper API key
+git clone https://github.com/pritthwishGC/Web-search-MCP.git
+cd Web-search-MCP
+npm install
+```
+
+### 2️⃣ Configure Local Environment
+
+Create a `.dev.vars` file:
+
+```env
+SERPER_API_KEY=your_serper_api_key_here
+SCRAPINGDOG_API_KEY=your_scrapingdog_api_key_here
+```
+
+### 3️⃣ Run Locally
+
+```bash
+npm run dev
+```
+
+🎉 Server running at `http://localhost:8787`
+
+---
+
+## ☁️ Deployment
+
+### Step 1: Login to Cloudflare
+```bash
+npx wrangler login
+```
+
+### Step 2: Set Your API Secrets 🔐
+```bash
+npx wrangler secret put SERPER_API_KEY
+# 📝 Enter your Serper API key when prompted
+
+npx wrangler secret put SCRAPINGDOG_API_KEY
+# 📝 Enter your ScrapingDog API key when prompted
+```
+
+### Step 3: Deploy 🚀
+```bash
+npm run deploy
+```
+
+✅ Your MCP server is now live at:
+```
+https://web-search-mcp-server.<your-subdomain>.workers.dev
+```
+
+---
+
+## 🔑 Updating API Keys
+
+### 💻 Via CLI (Recommended)
+
+```bash
+# 🔄 Update Serper API key
 npx wrangler secret put SERPER_API_KEY
 
-# Update ScrapingDog API key
+# 🔄 Update ScrapingDog API key  
 npx wrangler secret put SCRAPINGDOG_API_KEY
 ```
 
-### Via Cloudflare Dashboard
-1. Go to [Cloudflare Dashboard](https://dash.cloudflare.com)
+### 🌐 Via Cloudflare Dashboard
+
+1. Go to [dash.cloudflare.com](https://dash.cloudflare.com)
 2. Navigate to **Workers & Pages** → **web-search-mcp-server**
 3. Click **Settings** → **Variables and Secrets**
-4. Edit the secret values and save
+4. Click ✏️ **Edit** next to the secret
+5. Enter new value and **Save**
 
-No redeployment needed — secrets update immediately.
+> 💡 **No redeployment needed!** Secrets update immediately.
 
-## MCP Client Configuration
+---
 
-Add this to your MCP client configuration:
+## 🔌 MCP Client Configuration
+
+Add this to your MCP client config:
 
 ```json
 {
@@ -150,20 +196,28 @@ Add this to your MCP client configuration:
 }
 ```
 
-### Kiro IDE
-- **Workspace config**: `.kiro/settings/mcp.json`
-- **User config**: `~/.kiro/settings/mcp.json`
+### 📍 Config File Locations
 
-## API Endpoints
+| Client | Location |
+|--------|----------|
+| 🟦 **Kiro (Workspace)** | `.kiro/settings/mcp.json` |
+| 🟦 **Kiro (User)** | `~/.kiro/settings/mcp.json` |
+| 🟣 **Claude Desktop** | `claude_desktop_config.json` |
+
+---
+
+## 🌐 API Endpoints
 
 | Method | Path | Description |
-|--------|------|-------------|
-| `POST` | `/mcp` | MCP JSON-RPC endpoint (stateless HTTP transport) |
-| `GET` | `/sse` | SSE connection endpoint |
-| `POST` | `/message` | MCP message endpoint (SSE transport) |
-| `GET` | `/health` | Health check |
+|:------:|------|-------------|
+| `POST` | `/mcp` | 📡 MCP JSON-RPC endpoint |
+| `GET` | `/sse` | 📺 SSE connection |
+| `POST` | `/message` | 💬 MCP messages (SSE) |
+| `GET` | `/health` | 💚 Health check |
 
-## Running Tests
+---
+
+## 🧪 Testing
 
 ```bash
 # Run tests once
@@ -173,26 +227,38 @@ npm test
 npm run test:watch
 ```
 
-## Scripts
+---
+
+## 📜 Scripts
 
 | Command | Description |
 |---------|-------------|
-| `npm run dev` | Start local development server |
-| `npm run deploy` | Deploy to Cloudflare Workers |
-| `npm test` | Run tests |
-| `npm run test:watch` | Run tests in watch mode |
+| `npm run dev` | 🔧 Start local dev server |
+| `npm run deploy` | 🚀 Deploy to Cloudflare |
+| `npm test` | 🧪 Run tests |
+| `npm run test:watch` | 👀 Watch mode |
 
-## Environment Variables
+---
+
+## 🔐 Environment Variables
 
 | Variable | Description |
 |----------|-------------|
-| `SERPER_API_KEY` | API key for Serper (Google Search) |
-| `SCRAPINGDOG_API_KEY` | API key for ScrapingDog (Web Scraping) |
+| `SERPER_API_KEY` | 🔍 Serper API key for Google Search |
+| `SCRAPINGDOG_API_KEY` | 🐕 ScrapingDog API key for scraping |
 
-## License
+---
 
-MIT
+## 📄 License
 
-## Author
+MIT © [pritthwishGC](https://github.com/pritthwishGC)
 
-[pritthwishGC](https://github.com/pritthwishGC)
+---
+
+<p align="center">
+  Made with ❤️ for the MCP community
+</p>
+
+<p align="center">
+  ⭐ Star this repo if you find it useful!
+</p>
