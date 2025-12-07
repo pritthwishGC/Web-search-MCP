@@ -1,0 +1,12 @@
+name = "web-search-mcp-server"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+
+[vars]
+# API keys should be set as secrets using:
+# wrangler secret put SERPER_API_KEY
+# wrangler secret put SCRAPINGDOG_API_KEY
+
+# Development environment variables (for local testing only)
+# SERPER_API_KEY = ""
+# SCRAPINGDOG_API_KEY = ""

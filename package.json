@@ -1,0 +1,19 @@
+{
+  "name": "web-search-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for web search and scraping via Serper and ScrapingDog APIs",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241127.0",
+    "fast-check": "^3.23.1",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.6",
+    "wrangler": "^3.93.0"
+  }
+}
