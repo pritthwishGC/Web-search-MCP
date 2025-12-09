@@ -10,3 +10,11 @@ compatibility_date = "2024-11-01"
 # Development environment variables (for local testing only)
 # SERPER_API_KEY = ""
 # SCRAPINGDOG_API_KEY = ""
+
+[observability]
+
+[observability.logs]
+enabled = false
+head_sampling_rate = 1
+invocation_logs = true
+persist = true
